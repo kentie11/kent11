@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>For You 💖</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: "Georgia", serif;
+        background: linear-gradient(135deg, #ffe6f0, #ffc0da);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        overflow-x: hidden;
+      }
+
+      /* Letter box */
+      .letter {
+        background: rgba(255, 240, 246, 0.95);
+        border-radius: 25px;
+        padding: 25px 30px;
+        max-width: 600px;
+        text-align: center;
+        box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
+        z-index: 2;
+        position: relative;
+      }
+
+      /* Text */
+      p {
+        color: #6b1e3a;
+        line-height: 1.7;
+        margin: 12px 0;
+      }
+
+      /* Buttons */
+      .buttons {
+        display: flex;
+        justify-content: center;
+        gap: 25px;
+        margin-top: 20px;
+      }
+
+      button {
+        background-color: #ff5fa2;
+        border: none;
+        border-radius: 25px;
+        padding: 10px 25px;
+        color: white;
+        font-size: 18px;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      button:hover {
+        background-color: #d63384;
+        transform: scale(1.1);
+      }
+
+      /* Spotify music */
+      .music {
+        margin-top: 25px;
+        width: 100%;
+      /* Floating hearts & symbols */
+      .floating {
+        position: absolute;
+        color: #ff5fa2;
+        animation: float 8s infinite linear;
+        opacity: 0.7;
+        font-size: 18px;
+      }
+
+      @keyframes float {
+        0% {
+          transform: translateY(100vh) rotate(0deg);
+          opacity: 0;
+        }
+        50% {
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(-10vh) rotate(360deg);
+          opacity: 0;
+        }
+      }
+
+      /* Big lily flower background */
+      body::before {
+        content: "";
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        width: 400px;
+        height: 400px;
+        background: url("https://images.unsplash.com/photo-1617196033838-bb2d8c75df2e?auto=format&fit=crop&w=400&q=80")
+          no-repeat center center/contain;
+        transform: translate(-50%, -50%);
+        opacity: 0.25;
+        z-index: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <script>
+      // floating hearts & coquettes
+      const symbols = ["❤", "💘", "💞", "💖", "❣"];
+      for (let i = 0; i < 30; i++) {
+        let span = document.createElement("div");
+        span.className = "floating";
+        span.innerHTML = symbols[Math.floor(Math.random() * symbols.length)];
+        span.style.left = Math.random() * 100 + "vw";
+        span.style.fontSize = 15 + Math.random() * 25 + "px";
+        span.style.animationDelay = Math.random() * 8 + "s";
+        document.body.appendChild(span);
+      }
+    </script>
+
+    <div class="letter">
+      <p>
+        To my dearest, I think this is the right time to confess my feelings for
+        you. I’m sorry I didn’t have the courage to do it back on January 1, but
+        I want you to know that what I feel is genuine. What I feel for you is
+        something I can’t explain, but it means a lot to me. It’s so sudden.
+        <em>Hindi ko na papatagalin pa</em>. I like you and I love you.
+      </p>
+
+      <p>
+        There is just something so peaceful about your presence that makes me
+        fall in love with you. You bring out a calmer version of me, and I
+        didn’t know how much I needed that until you came into my life. You make
+        the world feel less heavy simply by being someone I can come home to,
+        someone I can call “rest” or “home.” Just being near you makes
+        everything inside me feel lighter.
+      </p>
+
+      <p>
+        In a world full of noise, you are my calm. Your smile brings warmth, and
+        your kindness makes everything feel lighter.
+      </p>
+
+      <p>
+        Just like lilies, you are gentle, beautiful, and quietly strong. Every
+        day, I feel grateful knowing someone like you exists.
+      </p>
+
+      <p>
+        This letter is simple, but the feeling behind it is real. I hope it
+        makes you smile, even just a little.
+      </p>
+
+      <div class="buttons">
+        <button onclick="alert('Yay! ❤️')">Yes 💖</button>
+        <button onclick="alert('It’s okay 💔')">No 💔</button>
+      </div>
+
+      <div class="music">
+        <iframe
+          style="border-radius: 12px"
+          src="https://open.spotify.com/embed/track/5d9Rka4T0szdC1MobhtXrV"
+          width="100%"
+          height="80"
+          frameborder="0"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+        >
+        </iframe>
+      </div>
+    </div>
+  </body>
+</html>
